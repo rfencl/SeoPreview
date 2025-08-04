@@ -1,5 +1,6 @@
-import { Lightbulb, AlertCircle, AlertTriangle, CheckCircle } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
+import { Lightbulb, AlertCircle, AlertTriangle, CheckCircle, TrendingUp } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Recommendation } from "@/types/seo";
 
 interface RecommendationsProps {
@@ -48,13 +49,30 @@ export default function Recommendations({ recommendations }: RecommendationsProp
     return priorityOrder[a.priority] - priorityOrder[b.priority];
   });
 
+  // Group recommendations by priority
+  const highPriority = sortedRecommendations.filter(r => r.priority === 'high');
+  const mediumPriority = sortedRecommendations.filter(r => r.priority === 'medium');
+  const lowPriority = sortedRecommendations.filter(r => r.priority === 'low');
+
   return (
-    <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
-      <CardContent className="p-0">
-        <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4 sm:mb-6 flex items-center">
-          <Lightbulb className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-brand-amber" />
-          SEO Recommendations
-        </h3>
+    <Card className="bg-white rounded-xl shadow-sm border border-gray-200">
+      <CardHeader className="pb-4">
+        <div className="flex items-center justify-between">
+          <CardTitle className="text-lg sm:text-xl font-semibold text-gray-900 flex items-center">
+            <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-blue-600" />
+            SEO Recommendations
+          </CardTitle>
+          <div className="flex items-center space-x-2">
+            {highPriority.length > 0 && <Badge variant="destructive" className="text-xs">{highPriority.length} Critical</Badge>}
+            {mediumPriority.length > 0 && <Badge variant="secondary" className="text-xs bg-amber-100 text-amber-800">{mediumPriority.length} Medium</Badge>}
+            {lowPriority.length > 0 && <Badge variant="outline" className="text-xs">{lowPriority.length} Low</Badge>}
+          </div>
+        </div>
+        <p className="text-sm text-gray-600 mt-2">
+          Actionable steps to improve your SEO performance
+        </p>
+      </CardHeader>
+      <CardContent className="pt-0">
         
         <div className="space-y-3 sm:space-y-4">
           {sortedRecommendations.map((recommendation, index) => (

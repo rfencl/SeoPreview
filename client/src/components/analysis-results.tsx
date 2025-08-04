@@ -97,6 +97,129 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
         </CardContent>
       </Card>
 
+      {/* Category Summaries */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
+        {/* Basic SEO Summary */}
+        <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
+          <CardContent className="p-0">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                  <CheckCircle className="w-4 h-4 text-blue-600" />
+                </div>
+                <h4 className="font-semibold text-gray-900">Basic SEO</h4>
+              </div>
+              <span className={`text-sm font-medium ${getStatusColor(result.score.basicTags)}`}>
+                {result.score.basicTags}%
+              </span>
+            </div>
+            <p className="text-sm text-gray-600 mb-3">
+              Essential meta tags for search engines
+            </p>
+            <div className="space-y-2">
+              <div className="flex justify-between text-xs">
+                <span>Title Tag</span>
+                <span className={result.title ? "text-green-600" : "text-red-600"}>
+                  {result.title ? "✓" : "✗"}
+                </span>
+              </div>
+              <div className="flex justify-between text-xs">
+                <span>Meta Description</span>
+                <span className={result.description ? "text-green-600" : "text-red-600"}>
+                  {result.description ? "✓" : "✗"}
+                </span>
+              </div>
+              <div className="flex justify-between text-xs">
+                <span>Viewport Tag</span>
+                <span className={result.metaTags?.viewport ? "text-green-600" : "text-red-600"}>
+                  {result.metaTags?.viewport ? "✓" : "✗"}
+                </span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Social Media Summary */}
+        <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
+          <CardContent className="p-0">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                  <Share2 className="w-4 h-4 text-purple-600" />
+                </div>
+                <h4 className="font-semibold text-gray-900">Social Media</h4>
+              </div>
+              <span className={`text-sm font-medium ${getStatusColor(result.score.openGraph)}`}>
+                {result.score.openGraph}%
+              </span>
+            </div>
+            <p className="text-sm text-gray-600 mb-3">
+              How your content appears when shared
+            </p>
+            <div className="space-y-2">
+              <div className="flex justify-between text-xs">
+                <span>Facebook/LinkedIn</span>
+                <span className={result.openGraphTags && Object.keys(result.openGraphTags).length > 0 ? "text-green-600" : "text-red-600"}>
+                  {result.openGraphTags && Object.keys(result.openGraphTags).length > 0 ? "✓" : "✗"}
+                </span>
+              </div>
+              <div className="flex justify-between text-xs">
+                <span>Twitter/X Cards</span>
+                <span className={result.twitterTags && Object.keys(result.twitterTags).length > 0 ? "text-green-600" : "text-red-600"}>
+                  {result.twitterTags && Object.keys(result.twitterTags).length > 0 ? "✓" : "✗"}
+                </span>
+              </div>
+              <div className="flex justify-between text-xs">
+                <span>Image Optimization</span>
+                <span className={result.openGraphTags?.['og:image'] ? "text-green-600" : "text-amber-500"}>
+                  {result.openGraphTags?.['og:image'] ? "✓" : "~"}
+                </span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* SEO Health Summary */}
+        <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
+          <CardContent className="p-0">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                  <FileText className="w-4 h-4 text-green-600" />
+                </div>
+                <h4 className="font-semibold text-gray-900">SEO Health</h4>
+              </div>
+              <span className={`text-sm font-medium ${getStatusColor(result.score.overall)}`}>
+                {getStatusText(result.score.overall)}
+              </span>
+            </div>
+            <p className="text-sm text-gray-600 mb-3">
+              Overall optimization status
+            </p>
+            <div className="space-y-2">
+              <div className="flex justify-between text-xs">
+                <span>Critical Issues</span>
+                <span className={result.recommendations.filter(r => r.priority === 'high').length === 0 ? "text-green-600" : "text-red-600"}>
+                  {result.recommendations.filter(r => r.priority === 'high').length === 0 ? "None" : result.recommendations.filter(r => r.priority === 'high').length}
+                </span>
+              </div>
+              <div className="flex justify-between text-xs">
+                <span>Improvements</span>
+                <span className="text-amber-600">
+                  {result.recommendations.filter(r => r.priority === 'medium').length}
+                </span>
+              </div>
+              <div className="flex justify-between text-xs">
+                <span>Suggestions</span>
+                <span className="text-blue-600">
+                  {result.recommendations.filter(r => r.priority === 'low').length}
+                </span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
       <PreviewCards result={result} />
       <MetaTagAnalysis result={result} />
       <Recommendations recommendations={result.recommendations} />
