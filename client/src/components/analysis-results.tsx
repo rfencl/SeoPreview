@@ -42,54 +42,54 @@ export default function AnalysisResults({ result }: AnalysisResultsProps) {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Overview Score Card */}
-      <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
         <CardContent className="p-0">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-xl font-semibold text-gray-900">SEO Score Overview</h3>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 sm:mb-6 space-y-2 sm:space-y-0">
+            <h3 className="text-lg sm:text-xl font-semibold text-gray-900">SEO Score Overview</h3>
             <div className="flex items-center space-x-2">
-              <span className="text-sm text-gray-500">Analyzed {formatTime(result.analyzedAt)}</span>
+              <span className="text-xs sm:text-sm text-gray-500">Analyzed {formatTime(result.analyzedAt)}</span>
             </div>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             <div className="text-center">
-              <div className="w-20 h-20 mx-auto bg-brand-green/10 rounded-full flex items-center justify-center mb-3">
-                <span className={`text-2xl font-bold ${getStatusColor(result.score.overall)}`}>
+              <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto bg-brand-green/10 rounded-full flex items-center justify-center mb-2 sm:mb-3">
+                <span className={`text-xl sm:text-2xl font-bold ${getStatusColor(result.score.overall)}`}>
                   {result.score.overall}
                 </span>
               </div>
-              <h4 className="font-medium text-gray-900">Overall Score</h4>
-              <p className="text-sm text-gray-500">{getStatusText(result.score.overall)}</p>
+              <h4 className="text-sm sm:text-base font-medium text-gray-900">Overall Score</h4>
+              <p className="text-xs sm:text-sm text-gray-500">{getStatusText(result.score.overall)}</p>
             </div>
             
             <div className="text-center">
-              <div className="w-20 h-20 mx-auto bg-gray-50 rounded-full flex items-center justify-center mb-3">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto bg-gray-50 rounded-full flex items-center justify-center mb-2 sm:mb-3">
                 {getStatusIcon(result.score.basicTags)}
               </div>
-              <h4 className="font-medium text-gray-900">Basic Tags</h4>
-              <p className={`text-sm ${getStatusColor(result.score.basicTags)}`}>
+              <h4 className="text-sm sm:text-base font-medium text-gray-900">Basic Tags</h4>
+              <p className={`text-xs sm:text-sm ${getStatusColor(result.score.basicTags)}`}>
                 {result.score.basicTags}% complete
               </p>
             </div>
             
             <div className="text-center">
-              <div className="w-20 h-20 mx-auto bg-gray-50 rounded-full flex items-center justify-center mb-3">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto bg-gray-50 rounded-full flex items-center justify-center mb-2 sm:mb-3">
                 {getStatusIcon(result.score.openGraph)}
               </div>
-              <h4 className="font-medium text-gray-900">Open Graph</h4>
-              <p className={`text-sm ${getStatusColor(result.score.openGraph)}`}>
+              <h4 className="text-sm sm:text-base font-medium text-gray-900">Open Graph</h4>
+              <p className={`text-xs sm:text-sm ${getStatusColor(result.score.openGraph)}`}>
                 {result.score.openGraph}% complete
               </p>
             </div>
             
             <div className="text-center">
-              <div className="w-20 h-20 mx-auto bg-gray-50 rounded-full flex items-center justify-center mb-3">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 mx-auto bg-gray-50 rounded-full flex items-center justify-center mb-2 sm:mb-3">
                 {getStatusIcon(result.score.twitterCards)}
               </div>
-              <h4 className="font-medium text-gray-900">Twitter Cards</h4>
-              <p className={`text-sm ${getStatusColor(result.score.twitterCards)}`}>
+              <h4 className="text-sm sm:text-base font-medium text-gray-900">Twitter Cards</h4>
+              <p className={`text-xs sm:text-sm ${getStatusColor(result.score.twitterCards)}`}>
                 {result.score.twitterCards}% complete
               </p>
             </div>

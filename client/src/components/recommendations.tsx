@@ -27,15 +27,15 @@ export default function Recommendations({ recommendations }: RecommendationsProp
 
   if (recommendations.length === 0) {
     return (
-      <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
         <CardContent className="p-0">
-          <h3 className="text-xl font-semibold text-gray-900 mb-6 flex items-center">
-            <Lightbulb className="w-6 h-6 mr-2 text-brand-amber" />
+          <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4 sm:mb-6 flex items-center">
+            <Lightbulb className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-brand-amber" />
             SEO Recommendations
           </h3>
-          <div className="text-center py-8">
-            <CheckCircle className="w-12 h-12 text-brand-green mx-auto mb-4" />
-            <p className="text-gray-600">Great job! No major SEO issues found.</p>
+          <div className="text-center py-6 sm:py-8">
+            <CheckCircle className="w-10 h-10 sm:w-12 sm:h-12 text-brand-green mx-auto mb-3 sm:mb-4" />
+            <p className="text-sm sm:text-base text-gray-600">Great job! No major SEO issues found.</p>
           </div>
         </CardContent>
       </Card>
@@ -49,27 +49,27 @@ export default function Recommendations({ recommendations }: RecommendationsProp
   });
 
   return (
-    <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
       <CardContent className="p-0">
-        <h3 className="text-xl font-semibold text-gray-900 mb-6 flex items-center">
-          <Lightbulb className="w-6 h-6 mr-2 text-brand-amber" />
+        <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4 sm:mb-6 flex items-center">
+          <Lightbulb className="w-5 h-5 sm:w-6 sm:h-6 mr-2 text-brand-amber" />
           SEO Recommendations
         </h3>
         
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {sortedRecommendations.map((recommendation, index) => (
             <div 
               key={index} 
-              className={`border-l-4 p-4 rounded-r-lg ${getBorderColor(recommendation.type)}`}
+              className={`border-l-4 p-3 sm:p-4 rounded-r-lg ${getBorderColor(recommendation.type)}`}
             >
               <div className="flex items-start space-x-3">
                 {getIcon(recommendation.type)}
-                <div className="flex-1">
-                  <h4 className="font-medium text-gray-900">{recommendation.title}</h4>
-                  <p className="text-sm text-gray-600 mt-1">{recommendation.description}</p>
+                <div className="flex-1 min-w-0">
+                  <h4 className="font-medium text-gray-900 text-sm sm:text-base leading-tight">{recommendation.title}</h4>
+                  <p className="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">{recommendation.description}</p>
                   {recommendation.type === 'error' && (
                     <div className="mt-2">
-                      <button className="text-sm text-brand-blue hover:underline">
+                      <button className="text-xs sm:text-sm text-brand-blue hover:underline transition-colors">
                         View code example
                       </button>
                     </div>

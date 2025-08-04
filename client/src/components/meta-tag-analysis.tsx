@@ -178,23 +178,23 @@ export default function MetaTagAnalysis({ result }: MetaTagAnalysisProps) {
   };
 
   const renderTagGroup = (title: string, icon: React.ReactNode, tags: MetaTag[]) => (
-    <div className="border rounded-lg p-4">
-      <h4 className="font-semibold text-gray-900 mb-4 flex items-center">
+    <div className="border rounded-lg p-3 sm:p-4">
+      <h4 className="font-semibold text-gray-900 mb-3 sm:mb-4 flex items-center text-sm sm:text-base">
         {icon}
         {title}
       </h4>
       
-      <div className="space-y-4">
+      <div className="space-y-3 sm:space-y-4">
         {tags.map((tag, index) => (
-          <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-            <div className="flex items-center space-x-3">
-              <div className={`w-3 h-3 rounded-full ${getStatusColor(tag.status)}`}></div>
-              <div>
-                <p className="font-medium text-gray-900">{tag.name}</p>
-                <p className="text-sm text-gray-600 font-mono">{tag.content}</p>
+          <div key={index} className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 bg-gray-50 rounded-lg space-y-2 sm:space-y-0">
+            <div className="flex items-start sm:items-center space-x-3 min-w-0 flex-1">
+              <div className={`w-3 h-3 rounded-full flex-shrink-0 mt-1 sm:mt-0 ${getStatusColor(tag.status)}`}></div>
+              <div className="min-w-0 flex-1">
+                <p className="font-medium text-gray-900 text-sm sm:text-base">{tag.name}</p>
+                <p className="text-xs sm:text-sm text-gray-600 font-mono break-all">{tag.content}</p>
               </div>
             </div>
-            <Badge className={`px-2 py-1 text-xs rounded-full ${getStatusBadgeColor(tag.status)}`}>
+            <Badge className={`px-2 py-1 text-xs rounded-full self-start sm:self-center flex-shrink-0 ${getStatusBadgeColor(tag.status)}`}>
               {tag.statusText}
             </Badge>
           </div>
@@ -204,11 +204,11 @@ export default function MetaTagAnalysis({ result }: MetaTagAnalysisProps) {
   );
 
   return (
-    <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+    <Card className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
       <CardContent className="p-0">
-        <h3 className="text-xl font-semibold text-gray-900 mb-6">Detailed Meta Tag Analysis</h3>
+        <h3 className="text-lg sm:text-xl font-semibold text-gray-900 mb-4 sm:mb-6">Detailed Meta Tag Analysis</h3>
         
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-6">
           {renderTagGroup(
             "Basic SEO Tags",
             <FileText className="w-5 h-5 mr-2" />,
