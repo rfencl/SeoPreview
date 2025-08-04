@@ -1,4 +1,4 @@
-import { CheckCircle, AlertCircle, XCircle } from "lucide-react";
+import { CheckCircle, AlertCircle, XCircle, Share2, FileText } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import PreviewCards from "./preview-cards";
 import MetaTagAnalysis from "./meta-tag-analysis";
