@@ -1,0 +1,7 @@
+To get this to run 
+1. npm install # install the dependencies
+2. add the .env file for drizzle 
+3. remove the credsStore from .docker/config.json
+4. docker compose up # start postgres
+5. populate the schema # npm run db push
+6. start the app # npm run dev will be on port 5000
